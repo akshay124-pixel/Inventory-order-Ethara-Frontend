@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { customerAPI } from '../services/api';
 import { toast } from 'react-toastify';
 import Loading from '../components/Loading';
@@ -17,11 +17,7 @@ function Customers() {
     address: '',
   });
 
-  useEffect(() => {
-    fetchCustomers();
-  }, [search]);
-
-  const fetchCustomers = async () => {
+  const fetchCustomers = useCallback(async () => {
     try {
       setLoading(true);
       const response = await customerAPI.getAll({ search });
@@ -32,7 +28,11 @@ function Customers() {
     } finally {
       setLoading(false);
     }
-  };
+  }, [search]);
+
+  useEffect(() => {
+    fetchCustomers();
+  }, [fetchCustomers]);
 
   const handleInputChange = (e) => {
     const { name, value } = e.target;
