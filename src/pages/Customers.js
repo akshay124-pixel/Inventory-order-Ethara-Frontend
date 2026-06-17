@@ -75,7 +75,7 @@ function Customers() {
         toast.success('Customer deleted successfully');
         fetchCustomers();
       } catch (error) {
-        toast.error('Failed to delete customer');
+        toast.error(error.response?.data?.detail || 'Failed to delete customer');
       }
     }
   };

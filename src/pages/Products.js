@@ -77,7 +77,7 @@ function Products() {
         toast.success('Product deleted successfully');
         fetchProducts();
       } catch (error) {
-        toast.error('Failed to delete product');
+        toast.error(error.response?.data?.detail || 'Failed to delete product');
       }
     }
   };
