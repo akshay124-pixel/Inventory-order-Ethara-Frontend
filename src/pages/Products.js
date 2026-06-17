@@ -133,7 +133,7 @@ function Products() {
                 </tr>
               </thead>
               <tbody>
-                {products.length === 0 ? (
+                {!Array.isArray(products) || products.length === 0 ? (
                   <tr>
                     <td colSpan="6" className="text-center">
                       No products found

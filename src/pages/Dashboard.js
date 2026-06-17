@@ -73,7 +73,7 @@ function Dashboard() {
       </div>
 
       {/* Low Stock Alert */}
-      {lowStockProducts.length > 0 && (
+      {Array.isArray(lowStockProducts) && lowStockProducts.length > 0 && (
         <div className="card border-danger mb-4">
           <div className="card-header bg-danger text-white">
             <h5 className="mb-0">
@@ -94,7 +94,7 @@ function Dashboard() {
                   </tr>
                 </thead>
                 <tbody>
-                  {lowStockProducts.map((product) => (
+                  {(lowStockProducts || []).map((product) => (
                     <tr key={product.id}>
                       <td>{product.sku}</td>
                       <td>{product.name}</td>

@@ -129,7 +129,7 @@ function Customers() {
                 </tr>
               </thead>
               <tbody>
-                {customers.length === 0 ? (
+                {!Array.isArray(customers) || customers.length === 0 ? (
                   <tr>
                     <td colSpan="5" className="text-center">
                       No customers found

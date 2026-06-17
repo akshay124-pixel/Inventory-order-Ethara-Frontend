@@ -112,7 +112,7 @@ function Orders() {
                 </tr>
               </thead>
               <tbody>
-                {orders.length === 0 ? (
+                {!Array.isArray(orders) || orders.length === 0 ? (
                   <tr>
                     <td colSpan="7" className="text-center">
                       No orders found
@@ -166,7 +166,7 @@ function Orders() {
                       required
                     >
                       <option value="">Select Customer</option>
-                      {customers.map((customer) => (
+                      {(Array.isArray(customers) ? customers : []).map((customer) => (
                         <option key={customer.id} value={customer.id}>
                           {customer.name} - {customer.email}
                         </option>
@@ -183,7 +183,7 @@ function Orders() {
                       required
                     >
                       <option value="">Select Product</option>
-                      {products.map((product) => (
+                      {(Array.isArray(products) ? products : []).map((product) => (
                         <option key={product.id} value={product.id}>
                           {product.name} - ${product.price.toFixed(2)} (Stock: {product.stock_quantity})
                         </option>
@@ -206,7 +206,7 @@ function Orders() {
                     <div className="alert alert-info">
                       <strong>Estimated Total:</strong> $
                       {(
-                        products.find((p) => p.id === parseInt(formData.product_id))?.price *
+                        (Array.isArray(products) ? products : []).find((p) => p.id === parseInt(formData.product_id))?.price *
                         parseInt(formData.quantity)
                       ).toFixed(2)}
                     </div>
